@@ -13,12 +13,14 @@ page_count = 0
 try:
     while current_url:
         page_count += 1
+
         print(f"Scraping page {page_count}...")
 
         response = requests.get(current_url, timeout=15)
         response.raise_for_status()
 
         soup = BeautifulSoup(response.text, "html.parser")
+
         articles = soup.find_all("article", class_="product_pod")
 
         for article in articles:
