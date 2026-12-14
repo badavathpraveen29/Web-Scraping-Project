@@ -1,19 +1,24 @@
 # Python Web Scraping Project
 
-A beginner-friendly Python web scraping project that extracts book information from the Books to Scrape website and exports the collected data into an Excel spreadsheet.
+A Python-based web scraping project that collects book information from the Books to Scrape website and exports the data into Excel and CSV files.
 
 ## Project Overview
 
-This project uses Python libraries to collect structured information from a website.
+This project automates the collection of book information using Python web scraping libraries.
 
 ### Features
-- Extracts book titles.
-- Collects book prices.
-- Retrieves availability information.
-- Stores extracted information in an Excel file.
-- Uses Pandas for data organization and export.
+
+- Scrapes all 50 pages of the website.
+- Collects 1,000 book records.
+- Extracts book titles, prices and availability.
+- Uses pagination to navigate multiple pages.
+- Handles HTTP and connection errors.
+- Handles missing book information.
+- Exports results to Excel and CSV files.
+- Displays scraping progress in the terminal.
 
 ## Technologies Used
+
 - Python
 - Requests
 - BeautifulSoup
@@ -24,56 +29,65 @@ This project uses Python libraries to collect structured information from a webs
 
 ```text
 Web-Scraping-Project/
+│
 ├── main.py
-├── books.xlsx
 ├── requirements.txt
-├── Readme.md
+├── books.xlsx
+├── books.csv
+├── README.md
 └── CREDITS.md
 ```
 
-## Installation and Execution
+## Installation
 
 ### 1. Clone the repository
 
 ```bash
 git clone https://github.com/badavathpraveen29/Web-Scraping-Project.git
+```
+
+### 2. Navigate to the project folder
+
+```bash
 cd Web-Scraping-Project
 ```
 
-### 2. Install dependencies
+### 3. Install dependencies
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 3. Run the project
+### 4. Run the application
 
 ```bash
 python main.py
 ```
 
-### 4. View the output
+## Output Files
 
-After successful execution, the extracted book information is saved in `books.xlsx`.
-
-## Data Collected
-
-| Field | Description |
+| File | Description |
 |---|---|
-| Title | Book title |
-| Price | Listed book price |
-| Availability | Stock availability |
+| books.xlsx | Scraped book information in Excel format |
+| books.csv | Scraped book information in CSV format |
+
+## Data Fields
+
+- Title
+- Price
+- Availability
 
 ## Data Source
 
 [Books to Scrape](https://books.toscrape.com/)
 
+## Future Enhancements
+
+- Book price analysis.
+- Data visualization.
+- Advanced filtering.
+- Automated data reports.
+
 ## Attribution
 
-This project is based on an existing project. Please refer to [CREDITS.md](CREDITS.md) for original author attribution and permission details.
-
-## Future Improvements
-- Scrape multiple pages automatically.
-- Add error handling.
-- Support CSV export.
-- Add data filtering and analysis.
+This project is based on an existing project. See [CREDITS.md](CREDITS.md) for original author attribution and details of additional improvements.
