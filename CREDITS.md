@@ -16,6 +16,7 @@ The following improvements have been added:
 - Added HTTP request error handling.
 - Added handling for missing book details.
 - Improved Excel data export.
-- Added dependency management using `requirements.txt`.
+- Added CSV export alongside Excel output.
+- Added page-by-page scraping progress display.
+- Added dependency management using requirements.txt.
 - Updated project documentation and execution instructions.
-
