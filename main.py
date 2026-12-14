@@ -8,9 +8,13 @@ BASE_URL = "https://books.toscrape.com/index.html"
 
 books_data = []
 current_url = BASE_URL
+page_count = 0
 
 try:
     while current_url:
+        page_count += 1
+        print(f"Scraping page {page_count}...")
+
         response = requests.get(current_url, timeout=15)
         response.raise_for_status()
 
@@ -18,13 +22,24 @@ try:
         articles = soup.find_all("article", class_="product_pod")
 
         for article in articles:
-            title = article.h3.a.get("title", "Unknown")
-
+            title_tag = article.select_one("h3 a")
             price_tag = article.select_one(".price_color")
             stock_tag = article.select_one(".availability")
 
-            price = price_tag.get_text(strip=True) if price_tag else "N/A"
-            availability = stock_tag.get_text(" ", strip=True) if stock_tag else "N/A"
+            title = (
+                title_tag.get("title", title_tag.get_text(strip=True))
+                if title_tag else "Unknown"
+            )
+
+            price = (
+                price_tag.get_text(strip=True)
+                if price_tag else "N/A"
+            )
+
+            availability = (
+                stock_tag.get_text(" ", strip=True)
+                if stock_tag else "N/A"
+            )
 
             books_data.append({
                 "Title": title,
@@ -41,9 +56,17 @@ try:
 
     if books_data:
         df = pd.DataFrame(books_data)
+
         df.to_excel("books.xlsx", index=False)
-        print(f"Successfully scraped {len(books_data)} books!")
-        print("Data saved to books.xlsx")
+        df.to_csv("books.csv", index=False)
+
+        print("\n========== SCRAPING COMPLETED ==========")
+        print(f"Total pages scraped: {page_count}")
+        print(f"Total books scraped: {len(books_data)}")
+        print("Excel file saved: books.xlsx")
+        print("CSV file saved: books.csv")
+        print("========================================")
+
     else:
         print("No books were found.")
 
